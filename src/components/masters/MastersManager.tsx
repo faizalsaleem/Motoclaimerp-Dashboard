@@ -16,11 +16,15 @@ import {
   Car,
   Fuel,
   Shield,
-  Tag
+  Tag,
+  Globe,
+  FileText,
+  MapPin
 } from 'lucide-react';
 import { MasterContentType, MasterItem } from '../../types';
 import { MasterService } from '../../services/masterService';
 import { MasterModal } from './MasterModal';
+import { TranslationModal } from './TranslationModal';
 
 const CONTENT_TYPE_TABS: { type: MasterContentType | 'ALL'; label: string; icon: any }[] = [
   { type: 'ALL', label: 'All Masters', icon: Database },
@@ -31,6 +35,8 @@ const CONTENT_TYPE_TABS: { type: MasterContentType | 'ALL'; label: string; icon:
   { type: 'FUEL_TYPES', label: 'Fuel Types', icon: Fuel },
   { type: 'PART_SECTIONS', label: 'Part Sections', icon: Layers },
   { type: 'INSURERS', label: 'Insurers', icon: Shield },
+  { type: 'DOCUMENT_TYPES', label: 'Document Types', icon: FileText },
+  { type: 'STATES', label: 'States & UTs', icon: MapPin },
 ];
 
 export const MastersManager: React.FC = () => {
@@ -42,6 +48,10 @@ export const MastersManager: React.FC = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [editingItem, setEditingItem] = useState<MasterItem | null>(null);
   const [isSyncing, setIsSyncing] = useState(false);
+
+  // Translation Modal State
+  const [translationItem, setTranslationItem] = useState<MasterItem | null>(null);
+  const [isTranslationOpen, setIsTranslationOpen] = useState(false);
 
   // Sync with live Neon PostgreSQL on mount
   useEffect(() => {
@@ -98,6 +108,13 @@ export const MastersManager: React.FC = () => {
       MasterService.delete(id);
       setMasters(MasterService.getAll());
     }
+  };
+
+  const handleSaveTranslation = (itemId: string, langCode: string, name: string, content?: string) => {
+    MasterService.saveTranslation(itemId, langCode, name, content);
+    setMasters(MasterService.getAll());
+    setIsTranslationOpen(false);
+    setTranslationItem(null);
   };
 
   const handleExportCSV = () => {
@@ -251,6 +268,12 @@ export const MastersManager: React.FC = () => {
                     </td>
                     <td className="py-3 px-4 text-white">
                       <div className="font-semibold text-xs leading-tight">{m.name}</div>
+                      {m.translations?.hi?.name && (
+                        <div className="inline-flex items-center gap-1 mt-1 px-1.5 py-0.5 rounded bg-amber-500/10 text-amber-300 border border-amber-500/20 text-[10px] font-medium">
+                          <span className="font-bold">हि:</span>
+                          <span>{m.translations.hi.name}</span>
+                        </div>
+                      )}
                       {m.attributes && Object.keys(m.attributes).length > 0 && (
                         <div className="text-[10px] text-slate-400 font-mono mt-0.5 truncate max-w-xs">
                           {Object.entries(m.attributes)
@@ -302,6 +325,16 @@ export const MastersManager: React.FC = () => {
                     <td className="py-3 px-4 text-right space-x-1.5">
                       <button
                         onClick={() => {
+                          setTranslationItem(m);
+                          setIsTranslationOpen(true);
+                        }}
+                        className="p-1.5 rounded-lg text-slate-400 hover:text-amber-300 hover:bg-amber-500/10 transition"
+                        title="Multi-language Translation (Hindi)"
+                      >
+                        <Globe className="w-3.5 h-3.5" />
+                      </button>
+                      <button
+                        onClick={() => {
                           setEditingItem(m);
                           setIsModalOpen(true);
                         }}
@@ -339,6 +372,17 @@ export const MastersManager: React.FC = () => {
         onSave={handleSave}
         editingItem={editingItem}
         defaultContentType={selectedType === 'ALL' ? 'PARTS' : selectedType}
+      />
+
+      {/* Multi-language Translation Modal */}
+      <TranslationModal
+        isOpen={isTranslationOpen}
+        onClose={() => {
+          setIsTranslationOpen(false);
+          setTranslationItem(null);
+        }}
+        item={translationItem}
+        onSaveTranslation={handleSaveTranslation}
       />
     </div>
   );

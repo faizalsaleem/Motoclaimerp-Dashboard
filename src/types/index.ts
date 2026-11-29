@@ -6,6 +6,8 @@ export type MasterContentType =
   | 'FUEL_TYPES' 
   | 'PART_SECTIONS' 
   | 'INSURERS' 
+  | 'DOCUMENT_TYPES'
+  | 'STATES'
   | 'CUSTOM';
 
 export interface MasterItem {
@@ -13,12 +15,17 @@ export interface MasterItem {
   contentType: MasterContentType;
   code: string;
   name: string;
+  content?: string;
+  parentUid?: string;
   category?: string;
   hsnSac?: string;
   gstRate?: number;
   basePrice?: number;
   attributes: Record<string, any>;
+  sortIndex?: number;
   isActive: boolean;
+  status?: 'active' | 'inactive';
+  translations?: Record<string, { name: string; content?: string }>;
   createdAt: string;
   updatedAt: string;
 }
@@ -26,12 +33,16 @@ export interface MasterItem {
 export type RoleType = 
   | 'SUPER_ADMIN' 
   | 'ADMIN' 
-  | 'SALES_ADMIN' 
-  | 'SUPPORT' 
-  | 'RESELLER' 
-  | 'GARAGE_ADMIN' 
-  | 'GARAGE_OPERATOR' 
+  | 'GARAGE_ADMIN'
+  | 'GARAGE_OPERATOR'
+  | 'WORKSHOP_ADMIN' 
+  | 'CLAIMS_SPECIALIST' 
+  | 'BILLING_EXECUTIVE' 
+  | 'OPERATOR' 
+  | 'INVENTORY_MANAGER' 
   | 'AUDITOR' 
+  | 'SALES_ADMIN'
+  | 'SUPPORT'
   | 'CUSTOM';
 
 export interface AdminUser {
@@ -44,7 +55,13 @@ export interface AdminUser {
   role: RoleType;
   status: 'ACTIVE' | 'INACTIVE' | 'SUSPENDED';
   assignedGarages: string[];
-  permissions: Record<string, boolean>;
+  permissions: {
+    all?: boolean;
+    sidebar?: string[];
+    actions?: string[];
+    modules?: Record<string, any>;
+  };
+  twoFactorEnabled?: boolean;
   lastLogin?: string;
   createdAt: string;
 }
@@ -61,8 +78,59 @@ export interface RoleDefinition {
   name: string;
   description: string;
   isSystem: boolean;
-  permissions: Record<string, boolean>;
+  permissions: {
+    all?: boolean;
+    sidebar?: string[];
+    actions?: string[];
+    modules?: Record<string, any>;
+    widgets?: string[];
+  };
   userCount: number;
+}
+
+export interface AuditLog {
+  id: string;
+  tenantId?: string;
+  userId?: string;
+  userName?: string;
+  userEmail?: string;
+  userRole?: string;
+  action: string;
+  entity: string;
+  entityId?: string;
+  oldValues?: any;
+  newValues?: any;
+  details?: any;
+  ipAddress?: string;
+  userAgent?: string;
+  createdAt: string;
+}
+
+export interface RedisKeyInfo {
+  name: string;
+  prefix: string;
+  type: 'string' | 'hash' | 'zset' | 'set' | 'list';
+  ttl: number; // in seconds, -1 if no expiry
+  size?: number; // in bytes
+}
+
+export interface RedisStats {
+  version: string;
+  usedMemoryHuman: string;
+  connectedClients: number;
+  totalKeys: number;
+  uptimeDays: number;
+  hitRate: number;
+}
+
+export interface GlobalNotice {
+  title: string;
+  message: string;
+  level: 'info' | 'warning' | 'danger' | 'success';
+  isActive: boolean;
+  targetAudience: 'ALL' | 'GARAGES' | 'OPERATORS';
+  updatedAt: string;
+  updatedBy?: string;
 }
 
 export interface PlatformAnalytics {

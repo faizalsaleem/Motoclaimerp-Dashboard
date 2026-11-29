@@ -132,6 +132,8 @@ export const MasterModal: React.FC<MasterModalProps> = ({
               <option value="FUEL_TYPES">FUEL_TYPES — Fuel Types (Petrol, EV, CNG)</option>
               <option value="PART_SECTIONS">PART_SECTIONS — Vehicle Part Areas / Sections</option>
               <option value="INSURERS">INSURERS — Insurance Companies</option>
+              <option value="DOCUMENT_TYPES">DOCUMENT_TYPES — Claim Documents & KYC Types</option>
+              <option value="STATES">STATES — States & Union Territories</option>
               <option value="CUSTOM">CUSTOM — Custom Master Entity</option>
             </select>
           </div>

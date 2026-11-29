@@ -8,6 +8,8 @@ import { RBACMatrix } from './components/rbac/RBACMatrix';
 import { AnalyticsDashboard } from './components/analytics/AnalyticsDashboard';
 import { GarageFleetManager } from './components/garages/GarageFleetManager';
 import { AuditLogsView } from './components/audit/AuditLogsView';
+import { RedisGround } from './components/redis/RedisGround';
+import { GlobalNoticeView } from './components/notice/GlobalNotice';
 
 export default function App() {
   const { t } = useTranslation();
@@ -24,6 +26,8 @@ export default function App() {
         if (e.key.toLowerCase() === 'r') setActiveTab('RBAC');
         if (e.key.toLowerCase() === 'g') setActiveTab('GARAGES');
         if (e.key.toLowerCase() === 'l') setActiveTab('AUDIT_LOGS');
+        if (e.key.toLowerCase() === 'k') setActiveTab('REDIS_GROUND');
+        if (e.key.toLowerCase() === 'n') setActiveTab('GLOBAL_NOTICE');
       }
     };
     window.addEventListener('keydown', handleKeyDown);
@@ -38,6 +42,8 @@ export default function App() {
       case 'RBAC': return 'RBAC & Permission Matrix';
       case 'GARAGES': return 'Workshop Network Fleet';
       case 'AUDIT_LOGS': return 'Security & Audit Logs';
+      case 'REDIS_GROUND': return 'Redis Playground & Telemetry';
+      case 'GLOBAL_NOTICE': return 'Global Broadcast Notice';
       default: return 'Super Admin Console';
     }
   };
@@ -85,6 +91,8 @@ export default function App() {
             {activeTab === 'RBAC' && <RBACMatrix />}
             {activeTab === 'GARAGES' && <GarageFleetManager />}
             {activeTab === 'AUDIT_LOGS' && <AuditLogsView />}
+            {activeTab === 'REDIS_GROUND' && <RedisGround />}
+            {activeTab === 'GLOBAL_NOTICE' && <GlobalNoticeView />}
           </main>
         </div>
       </div>

@@ -1,105 +1,133 @@
-import { PermissionItem, RoleDefinition, RoleType } from '../types';
+import { PermissionItem, RoleDefinition } from '../types';
 
-const ROLES_STORAGE_KEY = 'motoclaimerp_super_roles_v1';
+const ROLES_STORAGE_KEY = 'motoclaimerp_super_roles_v2';
+
+export interface RBACPageItem {
+  key: string;
+  label: string;
+  category: string;
+  description: string;
+}
+
+export interface RBACActionItem {
+  key: string;
+  label: string;
+  category: 'Workflow' | 'Financial' | 'Security' | 'System' | 'Maintenance' | 'Content' | 'Communication';
+  description: string;
+}
+
+export interface RBACWidgetItem {
+  key: string;
+  label: string;
+  description: string;
+}
+
+export const DASHBOARD_PAGES: RBACPageItem[] = [
+  { key: 'dashboard', label: 'Dashboard Overview', category: 'Core', description: 'Executive dashboard, active statistics, and fleet turnover' },
+  { key: 'masters', label: 'Polymorphic Masters', category: 'Catalog', description: 'Parts, labour, makes, models, fuels, and insurers catalog' },
+  { key: 'garages', label: 'Garages & Workshops', category: 'Network', description: 'Onboarded workshop fleet, digital stamps, and statutory series' },
+  { key: 'admins', label: 'Admins & Staff Accounts', category: 'Security', description: 'Super admins, tenant admins, and workshop personnel' },
+  { key: 'rbac', label: 'Roles & Permissions', category: 'Security', description: 'Granular 4-tier RBAC definition and capability calibration' },
+  { key: 'logs', label: 'Audit Trails & Logs', category: 'Audit', description: 'Comprehensive audit history, payload diffs, and actor tracking' },
+  { key: 'redis', label: 'Redis Playground', category: 'System', description: 'Upstash Redis telemetry, TTL inspection, and cache namespace flushing' },
+  { key: 'notice', label: 'Global Broadcast Notice', category: 'Communication', description: 'Emergency alerts and platform banner synchronization' },
+  { key: 'invoices', label: 'GST Invoices & Split Engine', category: 'Operations', description: 'Multi-split invoices, GST compliance, and 20+ PDF templates' },
+  { key: 'jobcards', label: 'Job Cards & Vehicle Intake', category: 'Operations', description: 'Vehicle check-in, repair status stages, and 4-view photos' },
+  { key: 'estimates', label: 'Damage Estimates & Claims', category: 'Operations', description: 'Insurance survey estimates with rule-based depreciation' },
+  { key: 'analytics', label: 'MIS Reports & Analytics', category: 'Reporting', description: 'GSTR-1 summaries, workshop gross margins, and claim metrics' },
+];
+
+export const RBAC_ACTIONS: RBACActionItem[] = [
+  { key: 'create_master', label: 'Create Master Records', category: 'Content', description: 'Add new OEM parts, labour rates, brands, or insurers' },
+  { key: 'update_master', label: 'Modify Master Records', category: 'Content', description: 'Update HSN/SAC, base prices, GST rates, and attributes' },
+  { key: 'delete_master', label: 'Delete / Archive Masters', category: 'Maintenance', description: 'Archive or permanently remove catalog items' },
+  { key: 'translate_master', label: 'Multilingual Translations', category: 'Content', description: 'Manage Hindi and regional name translations' },
+  { key: 'manage_admins', label: 'Provision Staff Accounts', category: 'Security', description: 'Create and edit super/tenant admin users' },
+  { key: 'manage_roles', label: 'Configure RBAC Matrix', category: 'Security', description: 'Create, modify, and delete custom platform roles' },
+  { key: 'manage_garages', label: 'Register & Calibrate Garages', category: 'Maintenance', description: 'Configure workshop GSTIN, stamp coordinates, and prefix series' },
+  { key: 'view_audit_logs', label: 'Inspect Audit Logs', category: 'Security', description: 'Access system-wide mutation trails and JSON state diffs' },
+  { key: 'purge_logs', label: 'Purge Historical Logs', category: 'Security', description: 'Permanently prune audit log entries older than retention period' },
+  { key: 'manage_redis', label: 'Inspect & Flush Redis', category: 'System', description: 'Purge cached master namespaces and view live Redis metrics' },
+  { key: 'broadcast_notice', label: 'Broadcast System Notice', category: 'Communication', description: 'Publish banner notices directly to Redis notice:global' },
+  { key: 'create_invoice', label: 'Generate GST Invoices', category: 'Financial', description: 'Calculate taxes and issue finalized tax invoices' },
+  { key: 'approve_estimate', label: 'Approve Surveyor Estimates', category: 'Workflow', description: 'Sanction repair estimates and adjust customer excess' },
+];
+
+export const DASHBOARD_WIDGETS: RBACWidgetItem[] = [
+  { key: 'total_garages', label: 'Total Registered Garages', description: 'Live workshop count and regional breakdown' },
+  { key: 'active_jobcards', label: 'Active Vehicle Jobcards', description: 'Repair queue status and floor load count' },
+  { key: 'claims_settlement', label: 'Insurance Claims Settlement Rate', description: 'Approval percentage and surveyor turnaround time' },
+  { key: 'gross_turnover', label: 'Gross Monthly Invoiced Revenue', description: 'Total parts and labour billing with GST liability' },
+  { key: 'redis_telemetry', label: 'Live Redis Health & Memory', description: 'Key counts, latency, and memory utilization' },
+  { key: 'audit_activity', label: 'Real-time System Audit Stream', description: 'Recent admin mutations and security events' },
+];
 
 export const PLATFORM_PERMISSIONS: PermissionItem[] = [
-  // Invoices Module
-  { code: 'invoices.view', name: 'View Invoices', module: 'Invoices', description: 'Access and review GST invoices and supporting annexures' },
-  { code: 'invoices.create', name: 'Create Invoices', module: 'Invoices', description: 'Draft, calculate tax, and finalize new customer invoices' },
-  { code: 'invoices.edit', name: 'Edit Invoices', module: 'Invoices', description: 'Modify line items, discounts, or customer information' },
-  { code: 'invoices.delete', name: 'Cancel / Delete Invoices', module: 'Invoices', description: 'Void or cancel an invoice with mandatory audit note' },
-  { code: 'invoices.export', name: 'Export & Print Invoices', module: 'Invoices', description: 'Download 20+ A4 PDF formats or export invoices to Excel' },
-
-  // Job Cards Module
-  { code: 'jobcards.view', name: 'View Job Cards', module: 'Job Cards', description: 'Inspect vehicle intake, inventory, and status progression' },
-  { code: 'jobcards.create', name: 'Create Job Cards', module: 'Job Cards', description: 'Intake vehicles, record fuel level, odometer, and loss date' },
-  { code: 'jobcards.edit', name: 'Update Repair Status', module: 'Job Cards', description: 'Advance milestone stages and upload 4-view damage photos' },
-  { code: 'jobcards.delete', name: 'Delete Job Cards', module: 'Job Cards', description: 'Remove mistaken or duplicate intake entries' },
-
-  // Estimates & Claims Module
-  { code: 'estimates.view', name: 'View Estimates', module: 'Estimates', description: 'Review preliminary survey estimates and parts schedules' },
-  { code: 'estimates.create', name: 'Create Estimates', module: 'Estimates', description: 'Generate surveyor estimates with rule-based depreciation' },
-  { code: 'estimates.approve', name: 'Approve & Sanction', module: 'Estimates', description: 'Authorise insurer sanction amounts and customer excess' },
-
-  // Cash Receipts Module
-  { code: 'receipts.view', name: 'View Receipts', module: 'Receipts', description: 'Inspect payment vouchers, UPI transactions, and bank credits' },
-  { code: 'receipts.create', name: 'Issue Cash Receipts', module: 'Receipts', description: 'Record customer excess payments, deductibles, or cash settlement' },
-
-  // Eminent Multi-Invoice Split Engine Module
-  { code: 'supporting.generate', name: 'Run Invoice Split Engine', module: 'Supporting Split', description: 'Split grand total into multi-invoice sequences (EMN/series)' },
-
-  // Garages & Calibration Module
-  { code: 'garages.view', name: 'View Garages', module: 'Garages', description: 'Review registered workshop fleet and contact profiles' },
-  { code: 'garages.edit_profile', name: 'Edit Garage Info', module: 'Garages', description: 'Update GSTIN, legal name, bank details, and invoice format' },
-  { code: 'garages.calibrate_stamps', name: 'Calibrate Digital Stamps', module: 'Garages', description: 'Fine-tune stamp offsets (X/Y), opacity, and rotation angles' },
-  { code: 'garages.manage_series', name: 'Configure Number Series', module: 'Garages', description: 'Set statutory prefixes, padding lengths, and fiscal sequences' },
-
-  // Platform Masters Module
-  { code: 'masters.view', name: 'View Platform Masters', module: 'Masters', description: 'Access parts, services, makes, models, insurers, and fuels' },
-  { code: 'masters.create', name: 'Add Master Records', module: 'Masters', description: 'Create new OEM parts, labour operations, or brand variants' },
-  { code: 'masters.edit', name: 'Modify Master Records', module: 'Masters', description: 'Update HSN/SAC codes, GST slabs, base rates, and attributes' },
-  { code: 'masters.delete', name: 'Archive / Delete Masters', module: 'Masters', description: 'Deactivate or delete outdated catalog entries' },
-
-  // MIS, Audit & Analytics Module
-  { code: 'mis.view_summary', name: 'View MIS Financials', module: 'MIS & Analytics', description: 'Inspect system-wide turnover, GST liabilities, and margins' },
-  { code: 'mis.export_financials', name: 'Export GSTR-1 & Audit Logs', module: 'MIS & Analytics', description: 'Download CSV and Excel files for statutory compliance' },
-  { code: 'mis.audit_logs', name: 'View Security Audit Trails', module: 'MIS & Analytics', description: 'Track user logins, permission changes, and record updates' },
-
-  // Admin & User RBAC Module
-  { code: 'admins.view', name: 'View Admin Accounts', module: 'RBAC', description: 'List staff users, role assignments, and garage scopes' },
-  { code: 'admins.manage_roles', name: 'Manage Roles & Permissions', module: 'RBAC', description: 'Create and calibrate custom roles and privilege matrix' },
-  { code: 'admins.create_admins', name: 'Provision Staff Accounts', module: 'RBAC', description: 'Onboard new administrators, operators, or auditors' },
-  { code: 'admins.reset_password', name: 'Reset User Passwords', module: 'RBAC', description: 'Trigger password recovery or issue temporary access tokens' },
+  ...DASHBOARD_PAGES.map(p => ({
+    code: `nav.${p.key}`,
+    name: p.label,
+    module: p.category,
+    description: p.description,
+  })),
+  ...RBAC_ACTIONS.map(a => ({
+    code: `act.${a.key}`,
+    name: a.label,
+    module: a.category,
+    description: a.description,
+  })),
 ];
 
 export const INITIAL_ROLES: RoleDefinition[] = [
   {
     code: 'SUPER_ADMIN',
     name: 'Super Administrator',
-    description: 'Supreme platform authority with unrestricted access across all tenants, workshops, and configurations.',
+    description: 'Supreme platform authority with unrestricted access across all tenants, workshops, Redis caches, and configurations.',
     isSystem: true,
     userCount: 1,
-    permissions: PLATFORM_PERMISSIONS.reduce((acc, p) => ({ ...acc, [p.code]: true }), {}),
+    permissions: {
+      all: true,
+      sidebar: DASHBOARD_PAGES.map(p => p.key),
+      actions: RBAC_ACTIONS.map(a => a.key),
+      widgets: DASHBOARD_WIDGETS.map(w => w.key),
+    },
   },
   {
     code: 'ADMIN',
     name: 'Tenant Administrator',
-    description: 'Tenant executive with broad management privileges across assigned workshop networks.',
+    description: 'Tenant executive with broad operational privileges across assigned workshop networks and billing operations.',
     isSystem: true,
     userCount: 2,
-    permissions: PLATFORM_PERMISSIONS.reduce((acc, p) => ({ ...acc, [p.code]: true }), {}),
+    permissions: {
+      all: false,
+      sidebar: ['dashboard', 'masters', 'garages', 'invoices', 'jobcards', 'estimates', 'analytics', 'logs'],
+      actions: ['create_master', 'update_master', 'manage_garages', 'view_audit_logs', 'create_invoice', 'approve_estimate'],
+      widgets: ['total_garages', 'active_jobcards', 'claims_settlement', 'gross_turnover', 'audit_activity'],
+    },
   },
   {
     code: 'GARAGE_ADMIN',
     name: 'Garage Administrator (Workshop Owner)',
-    description: 'Workshop manager with full authority over operational billing, stamp calibration, and local operators.',
+    description: 'Workshop manager with full authority over local billing, stamp calibration, repair scheduling, and technicians.',
     isSystem: true,
     userCount: 5,
     permissions: {
-      'invoices.view': true, 'invoices.create': true, 'invoices.edit': true, 'invoices.delete': true, 'invoices.export': true,
-      'jobcards.view': true, 'jobcards.create': true, 'jobcards.edit': true, 'jobcards.delete': true,
-      'estimates.view': true, 'estimates.create': true, 'estimates.approve': true,
-      'receipts.view': true, 'receipts.create': true,
-      'supporting.generate': true,
-      'garages.view': true, 'garages.edit_profile': true, 'garages.calibrate_stamps': true, 'garages.manage_series': true,
-      'masters.view': true, 'masters.create': true, 'masters.edit': true,
-      'mis.view_summary': true, 'mis.export_financials': true,
-      'admins.view': true, 'admins.create_admins': true,
+      all: false,
+      sidebar: ['dashboard', 'masters', 'invoices', 'jobcards', 'estimates', 'analytics'],
+      actions: ['create_master', 'update_master', 'create_invoice', 'approve_estimate'],
+      widgets: ['active_jobcards', 'gross_turnover'],
     },
   },
   {
     code: 'GARAGE_OPERATOR',
     name: 'Garage Operator (Service Advisor)',
-    description: 'Floor technician and service advisor handling front-desk vehicle intake, estimate drafting, and billing.',
+    description: 'Floor technician and service advisor handling front-desk vehicle intake, estimate drafting, and customer delivery.',
     isSystem: true,
     userCount: 12,
     permissions: {
-      'invoices.view': true, 'invoices.create': true, 'invoices.edit': true, 'invoices.export': true,
-      'jobcards.view': true, 'jobcards.create': true, 'jobcards.edit': true,
-      'estimates.view': true, 'estimates.create': true,
-      'receipts.view': true, 'receipts.create': true,
-      'garages.view': true,
-      'masters.view': true,
+      all: false,
+      sidebar: ['dashboard', 'invoices', 'jobcards', 'estimates'],
+      actions: ['create_invoice'],
+      widgets: ['active_jobcards'],
     },
   },
   {
@@ -109,38 +137,23 @@ export const INITIAL_ROLES: RoleDefinition[] = [
     isSystem: true,
     userCount: 3,
     permissions: {
-      'invoices.view': true, 'invoices.export': true,
-      'jobcards.view': true,
-      'estimates.view': true,
-      'receipts.view': true,
-      'garages.view': true,
-      'masters.view': true,
-      'mis.view_summary': true, 'mis.export_financials': true, 'mis.audit_logs': true,
-    },
-  },
-  {
-    code: 'SALES_ADMIN',
-    name: 'Sales Administrator / Reseller',
-    description: 'Channel partner focused on workshop onboarding, franchise growth, and tier licensing.',
-    isSystem: true,
-    userCount: 4,
-    permissions: {
-      'garages.view': true,
-      'mis.view_summary': true,
-      'admins.view': true,
+      all: false,
+      sidebar: ['dashboard', 'invoices', 'analytics', 'logs'],
+      actions: ['view_audit_logs'],
+      widgets: ['gross_turnover', 'audit_activity'],
     },
   },
   {
     code: 'SUPPORT',
     name: 'Technical Support Specialist',
-    description: 'Platform helpdesk engineer assisting workshops with stamp calibration, template tuning, and printer drivers.',
+    description: 'Platform helpdesk engineer assisting workshops with stamp calibration, template tuning, and cache inspection.',
     isSystem: true,
     userCount: 3,
     permissions: {
-      'invoices.view': true, 'invoices.export': true,
-      'garages.view': true, 'garages.calibrate_stamps': true,
-      'masters.view': true,
-      'mis.audit_logs': true,
+      all: false,
+      sidebar: ['dashboard', 'masters', 'garages', 'logs', 'redis', 'notice'],
+      actions: ['view_audit_logs', 'manage_redis', 'broadcast_notice'],
+      widgets: ['redis_telemetry', 'audit_activity'],
     },
   },
 ];
@@ -153,7 +166,21 @@ export const RBACService = {
       return INITIAL_ROLES;
     }
     try {
-      return JSON.parse(raw);
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed) && parsed.length > 0) {
+        // Ensure proper permissions object format
+        return parsed.map((r: any) => ({
+          ...r,
+          permissions: {
+            all: Boolean(r.permissions?.all),
+            sidebar: Array.isArray(r.permissions?.sidebar) ? r.permissions.sidebar : (r.permissions?.all ? DASHBOARD_PAGES.map(p => p.key) : []),
+            actions: Array.isArray(r.permissions?.actions) ? r.permissions.actions : (r.permissions?.all ? RBAC_ACTIONS.map(a => a.key) : []),
+            widgets: Array.isArray(r.permissions?.widgets) ? r.permissions.widgets : (r.permissions?.all ? DASHBOARD_WIDGETS.map(w => w.key) : []),
+            modules: r.permissions?.modules || {},
+          },
+        }));
+      }
+      return INITIAL_ROLES;
     } catch {
       return INITIAL_ROLES;
     }
@@ -188,11 +215,24 @@ export const RBACService = {
     return true;
   },
 
-  hasPermission(roleCode: string, permissionCode: string): boolean {
-    const roles = this.getRoles();
-    const role = roles.find(r => r.code === roleCode);
+  hasPageAccess(roleCode: string, pageKey: string): boolean {
+    const role = this.getRoles().find(r => r.code === roleCode);
     if (!role) return false;
-    if (role.code === 'SUPER_ADMIN') return true;
-    return !!role.permissions[permissionCode];
+    if (role.permissions.all) return true;
+    return role.permissions.sidebar?.includes(pageKey) ?? false;
+  },
+
+  hasActionAccess(roleCode: string, actionKey: string): boolean {
+    const role = this.getRoles().find(r => r.code === roleCode);
+    if (!role) return false;
+    if (role.permissions.all) return true;
+    return role.permissions.actions?.includes(actionKey) ?? false;
+  },
+
+  hasWidgetAccess(roleCode: string, widgetKey: string): boolean {
+    const role = this.getRoles().find(r => r.code === roleCode);
+    if (!role) return false;
+    if (role.permissions.all) return true;
+    return role.permissions.widgets?.includes(widgetKey) ?? false;
   },
 };

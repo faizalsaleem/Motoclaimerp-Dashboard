@@ -10,7 +10,9 @@ import {
   Wrench, 
   ExternalLink,
   ChevronRight,
-  Layers
+  Layers,
+  Server,
+  Radio
 } from 'lucide-react';
 
 interface SidebarProps {
@@ -63,6 +65,18 @@ export const Sidebar: React.FC<SidebarProps> = ({
       label: t('nav.auditLogs', 'Security & Audit Logs'),
       icon: History,
       badge: null,
+    },
+    {
+      id: 'REDIS_GROUND',
+      label: t('nav.redisGround', 'Redis Playground'),
+      icon: Server,
+      badge: 'Upstash',
+    },
+    {
+      id: 'GLOBAL_NOTICE',
+      label: t('nav.globalNotice', 'Global Notices'),
+      icon: Radio,
+      badge: 'Live',
     },
   ];
 

@@ -599,6 +599,188 @@ export const INITIAL_MASTERS: MasterItem[] = [
     createdAt: '2026-01-10T10:00:00Z',
     updatedAt: '2026-01-10T10:00:00Z',
   },
+  // ==========================================
+  // 8. DOCUMENT TYPES (content_type: DOCUMENT_TYPES)
+  // ==========================================
+  {
+    id: 'mst-doc-01',
+    contentType: 'DOCUMENT_TYPES',
+    code: 'RC_BOOK',
+    name: 'Vehicle Registration Certificate (RC)',
+    content: 'Registration certificate front and back page',
+    category: 'Vehicle Identity',
+    attributes: { mandatoryForClaim: true, maxFileSizeMb: 10, acceptedFormats: ['PDF', 'JPG', 'PNG'] },
+    isActive: true,
+    sortIndex: 1,
+    translations: { hi: { name: 'वाहन पंजीयन प्रमाण पत्र (RC)' } },
+    createdAt: '2026-01-10T10:00:00Z',
+    updatedAt: '2026-01-10T10:00:00Z',
+  },
+  {
+    id: 'mst-doc-02',
+    contentType: 'DOCUMENT_TYPES',
+    code: 'POLICY_SCHEDULE',
+    name: 'Insurance Policy Schedule Certificate',
+    content: 'Active motor insurance policy schedule with OD & TP covers',
+    category: 'Insurance Compliance',
+    attributes: { mandatoryForClaim: true, maxFileSizeMb: 10, acceptedFormats: ['PDF', 'JPG', 'PNG'] },
+    isActive: true,
+    sortIndex: 2,
+    translations: { hi: { name: 'बीमा पॉलिसी अनुसूची' } },
+    createdAt: '2026-01-10T10:00:00Z',
+    updatedAt: '2026-01-10T10:00:00Z',
+  },
+  {
+    id: 'mst-doc-03',
+    contentType: 'DOCUMENT_TYPES',
+    code: 'DRIVING_LICENSE',
+    name: 'Driving License of Driver at Accident',
+    content: 'Valid driving license matching vehicle class',
+    category: 'Legal & Driver',
+    attributes: { mandatoryForClaim: true, maxFileSizeMb: 5, acceptedFormats: ['JPG', 'PNG', 'PDF'] },
+    isActive: true,
+    sortIndex: 3,
+    translations: { hi: { name: 'ड्राइविंग लाइसेंस (DL)' } },
+    createdAt: '2026-01-10T10:00:00Z',
+    updatedAt: '2026-01-10T10:00:00Z',
+  },
+  {
+    id: 'mst-doc-04',
+    contentType: 'DOCUMENT_TYPES',
+    code: 'CLAIM_FORM',
+    name: 'Signed Motor Claim Form',
+    content: 'Duly filled & signed claim intimation form by insured',
+    category: 'Insurance Compliance',
+    attributes: { mandatoryForClaim: true, maxFileSizeMb: 10, acceptedFormats: ['PDF', 'JPG'] },
+    isActive: true,
+    sortIndex: 4,
+    translations: { hi: { name: 'दावा सूचना प्रपत्र' } },
+    createdAt: '2026-01-10T10:00:00Z',
+    updatedAt: '2026-01-10T10:00:00Z',
+  },
+  {
+    id: 'mst-doc-05',
+    contentType: 'DOCUMENT_TYPES',
+    code: 'SURVEYOR_REPORT',
+    name: 'Surveyor Assessment / Final Survey Report',
+    content: 'Detailed parts liability & labour assessment by IRDA surveyor',
+    category: 'Insurance Assessment',
+    attributes: { mandatoryForClaim: true, maxFileSizeMb: 15, acceptedFormats: ['PDF'] },
+    isActive: true,
+    sortIndex: 5,
+    translations: { hi: { name: 'सर्वेयर निरीक्षण रिपोर्ट' } },
+    createdAt: '2026-01-10T10:00:00Z',
+    updatedAt: '2026-01-10T10:00:00Z',
+  },
+  {
+    id: 'mst-doc-06',
+    contentType: 'DOCUMENT_TYPES',
+    code: 'SATISFACTION_VOUCHER',
+    name: 'Satisfaction Voucher / Delivery Receipt',
+    content: 'Vehicle discharge & repair satisfaction confirmation',
+    category: 'Delivery & Release',
+    attributes: { mandatoryForClaim: true, maxFileSizeMb: 5, acceptedFormats: ['PDF', 'JPG'] },
+    isActive: true,
+    sortIndex: 6,
+    translations: { hi: { name: 'संतुष्टि वाउचर / वाहन डिलीवरी रसीद' } },
+    createdAt: '2026-01-10T10:00:00Z',
+    updatedAt: '2026-01-10T10:00:00Z',
+  },
+
+  // ==========================================
+  // 9. STATES (content_type: STATES)
+  // ==========================================
+  {
+    id: 'mst-st-01',
+    contentType: 'STATES',
+    code: '07-DELHI',
+    name: 'Delhi (NCT)',
+    category: 'North Zone',
+    attributes: { stateCode: '07', gstPrefix: '07', rtoSeries: ['DL01', 'DL02', 'DL03', 'DL04', 'DL05', 'DL06', 'DL07', 'DL08', 'DL09', 'DL10', 'DL11', 'DL12', 'DL13', 'DL14'] },
+    isActive: true,
+    sortIndex: 1,
+    translations: { hi: { name: 'दिल्ली (एनसीटी)' } },
+    createdAt: '2026-01-10T10:00:00Z',
+    updatedAt: '2026-01-10T10:00:00Z',
+  },
+  {
+    id: 'mst-st-02',
+    contentType: 'STATES',
+    code: '06-HARYANA',
+    name: 'Haryana',
+    category: 'North Zone',
+    attributes: { stateCode: '06', gstPrefix: '06', rtoSeries: ['HR26', 'HR51', 'HR29', 'HR10', 'HR03', 'HR05', 'HR12'] },
+    isActive: true,
+    sortIndex: 2,
+    translations: { hi: { name: 'हरियाणा' } },
+    createdAt: '2026-01-10T10:00:00Z',
+    updatedAt: '2026-01-10T10:00:00Z',
+  },
+  {
+    id: 'mst-st-03',
+    contentType: 'STATES',
+    code: '09-UP',
+    name: 'Uttar Pradesh',
+    category: 'North Zone',
+    attributes: { stateCode: '09', gstPrefix: '09', rtoSeries: ['UP14', 'UP16', 'UP32', 'UP78', 'UP70', 'UP80'] },
+    isActive: true,
+    sortIndex: 3,
+    translations: { hi: { name: 'उत्तर प्रदेश' } },
+    createdAt: '2026-01-10T10:00:00Z',
+    updatedAt: '2026-01-10T10:00:00Z',
+  },
+  {
+    id: 'mst-st-04',
+    contentType: 'STATES',
+    code: '08-RAJASTHAN',
+    name: 'Rajasthan',
+    category: 'North Zone',
+    attributes: { stateCode: '08', gstPrefix: '08', rtoSeries: ['RJ14', 'RJ45', 'RJ19', 'RJ27', 'RJ02'] },
+    isActive: true,
+    sortIndex: 4,
+    translations: { hi: { name: 'राजस्थान' } },
+    createdAt: '2026-01-10T10:00:00Z',
+    updatedAt: '2026-01-10T10:00:00Z',
+  },
+  {
+    id: 'mst-st-05',
+    contentType: 'STATES',
+    code: '27-MAHARASHTRA',
+    name: 'Maharashtra',
+    category: 'West Zone',
+    attributes: { stateCode: '27', gstPrefix: '27', rtoSeries: ['MH01', 'MH02', 'MH03', 'MH04', 'MH12', 'MH14'] },
+    isActive: true,
+    sortIndex: 5,
+    translations: { hi: { name: 'महाराष्ट्र' } },
+    createdAt: '2026-01-10T10:00:00Z',
+    updatedAt: '2026-01-10T10:00:00Z',
+  },
+  {
+    id: 'mst-st-06',
+    contentType: 'STATES',
+    code: '29-KARNATAKA',
+    name: 'Karnataka',
+    category: 'South Zone',
+    attributes: { stateCode: '29', gstPrefix: '29', rtoSeries: ['KA01', 'KA02', 'KA03', 'KA04', 'KA05', 'KA51', 'KA53'] },
+    isActive: true,
+    sortIndex: 6,
+    translations: { hi: { name: 'कर्नाटक' } },
+    createdAt: '2026-01-10T10:00:00Z',
+    updatedAt: '2026-01-10T10:00:00Z',
+  },
+  {
+    id: 'mst-st-07',
+    contentType: 'STATES',
+    code: '24-GUJARAT',
+    name: 'Gujarat',
+    category: 'West Zone',
+    attributes: { stateCode: '24', gstPrefix: '24', rtoSeries: ['GJ01', 'GJ02', 'GJ05', 'GJ06', 'GJ27'] },
+    isActive: true,
+    sortIndex: 7,
+    translations: { hi: { name: 'गुजरात' } },
+    createdAt: '2026-01-10T10:00:00Z',
+    updatedAt: '2026-01-10T10:00:00Z',
+  },
 ];
 
 export const MasterService = {
@@ -669,6 +851,20 @@ export const MasterService = {
     return true;
   },
 
+  saveTranslation(id: string, langCode: string, name: string, content?: string): boolean {
+    const all = this.getAll();
+    const idx = all.findIndex(m => m.id === id);
+    if (idx === -1) return false;
+    const currentTranslations = all[idx].translations || {};
+    all[idx].translations = {
+      ...currentTranslations,
+      [langCode]: { name, content },
+    };
+    all[idx].updatedAt = new Date().toISOString();
+    this.saveAll(all);
+    return true;
+  },
+
   async syncFromApi(): Promise<MasterItem[]> {
     try {
       const res = await fetch('/v2/masters');
@@ -709,6 +905,8 @@ export const MasterService = {
       FUEL_TYPES: 0,
       PART_SECTIONS: 0,
       INSURERS: 0,
+      DOCUMENT_TYPES: 0,
+      STATES: 0,
       CUSTOM: 0,
     };
     all.forEach(m => {
