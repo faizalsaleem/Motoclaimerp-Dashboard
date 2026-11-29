@@ -669,6 +669,36 @@ export const MasterService = {
     return true;
   },
 
+  async syncFromApi(): Promise<MasterItem[]> {
+    try {
+      const res = await fetch('/v2/masters');
+      if (res.ok) {
+        const json = await res.json();
+        if (json && json.data && Array.isArray(json.data) && json.data.length > 0) {
+          const apiItems: MasterItem[] = json.data.map((item: any) => ({
+            id: item.id,
+            contentType: item.contentType as MasterContentType,
+            code: item.code,
+            name: item.name,
+            category: item.category || '',
+            hsnSac: item.hsnSac || '',
+            gstRate: item.gstRate || 18,
+            basePrice: item.basePrice || 0,
+            attributes: typeof item.attributes === 'string' ? JSON.parse(item.attributes) : (item.attributes || {}),
+            isActive: item.isActive,
+            createdAt: item.createdAt,
+            updatedAt: item.updatedAt,
+          }));
+          this.saveAll(apiItems);
+          return apiItems;
+        }
+      }
+    } catch (err) {
+      console.warn('Backend sync failed, falling back to local storage cache', err);
+    }
+    return this.getAll();
+  },
+
   getContentTypeCounts(): Record<MasterContentType, number> {
     const all = this.getAll();
     const counts: any = {

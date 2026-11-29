@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { 
   Database, 
@@ -8,6 +8,7 @@ import {
   Edit, 
   Trash2, 
   Download, 
+  RefreshCw,
   CheckCircle2, 
   XCircle, 
   Layers,
@@ -40,6 +41,24 @@ export const MastersManager: React.FC = () => {
   const [searchQuery, setSearchQuery] = useState('');
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [editingItem, setEditingItem] = useState<MasterItem | null>(null);
+  const [isSyncing, setIsSyncing] = useState(false);
+
+  // Sync with live Neon PostgreSQL on mount
+  useEffect(() => {
+    handleSync();
+  }, []);
+
+  const handleSync = async () => {
+    setIsSyncing(true);
+    try {
+      const fresh = await MasterService.syncFromApi();
+      if (fresh && fresh.length > 0) {
+        setMasters(fresh);
+      }
+    } finally {
+      setIsSyncing(false);
+    }
+  };
 
   // Filtered Masters
   const filteredMasters = useMemo(() => {
@@ -119,6 +138,16 @@ export const MastersManager: React.FC = () => {
         </div>
 
         <div className="flex items-center gap-2 w-full sm:w-auto">
+          <button
+            onClick={handleSync}
+            disabled={isSyncing}
+            className="px-3.5 py-2 rounded-xl text-xs font-bold border border-zinc-700 bg-zinc-800 hover:bg-zinc-700 text-slate-300 hover:text-white transition flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
+            title="Sync with Neon Database"
+          >
+            <RefreshCw className={`w-4 h-4 text-emerald-400 ${isSyncing ? 'animate-spin' : ''}`} />
+            <span className="hidden md:inline">{isSyncing ? 'Syncing...' : 'Sync DB'}</span>
+          </button>
+
           <button
             onClick={handleExportCSV}
             className="px-3.5 py-2 rounded-xl text-xs font-bold border border-zinc-700 bg-zinc-800 hover:bg-zinc-700 text-slate-300 hover:text-white transition flex items-center gap-1.5 cursor-pointer"
