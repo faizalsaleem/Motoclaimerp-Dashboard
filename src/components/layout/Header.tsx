@@ -9,7 +9,8 @@ import {
   Bell, 
   Activity, 
   CheckCircle2,
-  Database
+  Database,
+  Wrench
 } from 'lucide-react';
 
 interface HeaderProps {
@@ -56,6 +57,20 @@ export const Header: React.FC<HeaderProps> = ({
           <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
           <span>Neon DB & Upstash TLS Connected</span>
         </div>
+
+        {/* Back to ERP Platform */}
+        <a
+          href="/"
+          className={`px-2.5 py-1 rounded-lg text-xs font-bold flex items-center gap-1.5 border transition ${
+            isDark
+              ? 'bg-white/5 border-white/10 hover:bg-white/10 text-cyan-300'
+              : 'bg-slate-100 border-slate-200 hover:bg-slate-200 text-cyan-700'
+          }`}
+          title="Return to Workshop ERP"
+        >
+          <Wrench className="w-3.5 h-3.5 text-cyan-400" />
+          <span className="hidden md:inline">Workshop ERP</span>
+        </a>
 
         {/* Language Switcher */}
         <button
