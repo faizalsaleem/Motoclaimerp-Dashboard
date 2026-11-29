@@ -37,7 +37,17 @@ export default function App() {
   const getSectionTitle = () => {
     switch (activeTab) {
       case 'OVERVIEW': return 'Overview & Analytics';
-      case 'MASTERS': return 'Unified Platform Masters';
+      case 'MASTERS_PARTS': return 'Masters: OEM Parts Catalog';
+      case 'MASTERS_SERVICES': return 'Masters: Services & Labour Operations';
+      case 'MASTERS_MAKES': return 'Masters: Vehicle Makes & Brands';
+      case 'MASTERS_MODELS': return 'Masters: Vehicle Models & Variants';
+      case 'MASTERS_FUEL_TYPES': return 'Masters: Fuel & Powertrain Types';
+      case 'MASTERS_PART_SECTIONS': return 'Masters: Vehicle Part Sections';
+      case 'MASTERS_INSURERS': return 'Masters: Insurance Companies & TPAs';
+      case 'MASTERS_DOCUMENT_TYPES': return 'Masters: Claim Document Types & KYC';
+      case 'MASTERS_STATES': return 'Masters: States & Union Territories';
+      case 'MASTERS_ALL':
+      case 'MASTERS': return 'Masters: Unified Platform Masters';
       case 'ADMINS': return 'Administrators & Staff';
       case 'RBAC': return 'RBAC & Permission Matrix';
       case 'GARAGES': return 'Workshop Network Fleet';
@@ -86,7 +96,20 @@ export default function App() {
           {/* Dynamic Scrollable Workspace */}
           <main className="flex-1 overflow-y-auto p-6 sm:p-8 space-y-6">
             {activeTab === 'OVERVIEW' && <AnalyticsDashboard />}
-            {activeTab === 'MASTERS' && <MastersManager />}
+
+            {/* Dedicated Masters Pages */}
+            {activeTab === 'MASTERS_PARTS' && <MastersManager forcedType="PARTS" />}
+            {activeTab === 'MASTERS_SERVICES' && <MastersManager forcedType="SERVICES" />}
+            {activeTab === 'MASTERS_MAKES' && <MastersManager forcedType="MAKES" />}
+            {activeTab === 'MASTERS_MODELS' && <MastersManager forcedType="MODELS" />}
+            {activeTab === 'MASTERS_FUEL_TYPES' && <MastersManager forcedType="FUEL_TYPES" />}
+            {activeTab === 'MASTERS_PART_SECTIONS' && <MastersManager forcedType="PART_SECTIONS" />}
+            {activeTab === 'MASTERS_INSURERS' && <MastersManager forcedType="INSURERS" />}
+            {activeTab === 'MASTERS_DOCUMENT_TYPES' && <MastersManager forcedType="DOCUMENT_TYPES" />}
+            {activeTab === 'MASTERS_STATES' && <MastersManager forcedType="STATES" />}
+            {(activeTab === 'MASTERS_ALL' || activeTab === 'MASTERS') && <MastersManager forcedType="ALL" />}
+
+            {/* Other System Consoles */}
             {activeTab === 'ADMINS' && <AdminUserManager />}
             {activeTab === 'RBAC' && <RBACMatrix />}
             {activeTab === 'GARAGES' && <GarageFleetManager />}
