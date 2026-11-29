@@ -1,0 +1,86 @@
+{
+  "nav": {
+    "title": "Super Admin Center",
+    "subtitle": "MotoClaim ERP Enterprise Control",
+    "overview": "Overview & Analytics",
+    "masters": "Unified Masters",
+    "admins": "Admins & Staff",
+    "rbac": "RBAC & Permissions",
+    "garages": "Workshop Network",
+    "auditLogs": "Security & Audit Logs"
+  },
+  "masters": {
+    "title": "Unified Platform Masters",
+    "subtitle": "Centralized taxonomy and catalog management stored by content_type",
+    "addNew": "Create Master Record",
+    "filterType": "Content Type",
+    "searchPlaceholder": "Search by code, title, category, or HSN/SAC...",
+    "allTypes": "All Content Types",
+    "parts": "Parts (OEM Catalog)",
+    "services": "Labour & Services",
+    "makes": "Vehicle Makes / Brands",
+    "models": "Models & Variants",
+    "fuelTypes": "Fuel Types",
+    "partSections": "Vehicle Part Sections",
+    "insurers": "Insurance Companies",
+    "custom": "Custom Content",
+    "table": {
+      "code": "Code / Identifier",
+      "name": "Title & Description",
+      "type": "Content Type",
+      "category": "Category",
+      "hsnSac": "HSN / SAC",
+      "gstRate": "GST Rate",
+      "price": "Base Price",
+      "status": "Status",
+      "actions": "Actions"
+    }
+  },
+  "admins": {
+    "title": "Administrators & Staff",
+    "subtitle": "Manage platform administrators, workshop owners, advisors, and auditors",
+    "addNew": "Onboard Admin",
+    "searchPlaceholder": "Search by name, email, username, or phone...",
+    "allRoles": "All Roles",
+    "active": "Active",
+    "inactive": "Inactive",
+    "table": {
+      "user": "User & Contact",
+      "role": "Assigned Role",
+      "workshops": "Allowed Workshops",
+      "status": "Account Status",
+      "lastLogin": "Last Activity",
+      "actions": "Actions"
+    }
+  },
+  "rbac": {
+    "title": "RBAC & Permission Matrix",
+    "subtitle": "Role-Based Access Control and granular security policies",
+    "createRole": "Create Custom Role",
+    "roleMatrix": "Privilege Matrix",
+    "allPermissions": "Platform Capabilities (30+ Controls)"
+  },
+  "analytics": {
+    "title": "System-Wide Performance & Telemetry",
+    "subtitle": "Real-time metrics aggregated across all registered workshops",
+    "turnover": "Total Turnover",
+    "gstCollected": "GST Liability Collected",
+    "invoices": "Tax Invoices Finalized",
+    "activeJobCards": "Active Repair Cards",
+    "avgClaim": "Average Claim Value",
+    "tat": "Avg. Turn Around Time",
+    "insurerShare": "Insurer Claim Distribution",
+    "monthlyGrowth": "Monthly Revenue Progression",
+    "topWorkshops": "Top Performing Workshops"
+  },
+  "common": {
+    "save": "Save Changes",
+    "cancel": "Cancel",
+    "edit": "Edit",
+    "delete": "Delete",
+    "activate": "Activate",
+    "deactivate": "Deactivate",
+    "export": "Export CSV / Excel",
+    "totalRecords": "Total Records"
+  }
+}
